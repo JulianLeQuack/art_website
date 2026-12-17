@@ -1,6 +1,6 @@
 # Mira Voss portfolio
 
-A bilingual painter portfolio with fictional sample content. Use Node.js 22.13+ (22 LTS) or Node.js 24, Python 3 and Make. Run `make setup`, then `npm run dev`. Run `make check` for template checks, formatting, lint, types, unit and Chromium tests and the production build. Serve `dist/` over HTTP.
+A bilingual painter portfolio with fictional sample content. Use Node.js 22.13+ (22 LTS) or Node.js 24, Python 3 and Make. Run `make setup`, then `npm run dev`. Run `make check` for template checks, formatting, lint, types, unit tests, Playwright (Chromium, Firefox, WebKit and Pixel 7) and the production build. Serve `dist/` over HTTP.
 
 ## How to add an artwork
 

@@ -17,6 +17,14 @@ function text(v: unknown): v is string {
 function copy(v: unknown): v is Copy {
   return record(v) && text(v.en) && (v.de == null || typeof v.de === "string");
 }
+function artworkCopy(v: unknown): v is Copy {
+  return (
+    record(v) &&
+    (text(v.en) || text(v.de)) &&
+    (v.en == null || typeof v.en === "string") &&
+    (v.de == null || typeof v.de === "string")
+  );
+}
 function valid(v: unknown): v is Work {
   return (
     record(v) &&
@@ -25,9 +33,9 @@ function valid(v: unknown): v is Work {
     /^[^/\\]+\.(webp|png|jpe?g|avif)$/i.test(v.image) &&
     Number.isInteger(v.year) &&
     text(v.size) &&
-    copy(v.title) &&
-    copy(v.description) &&
-    copy(v.technique)
+    artworkCopy(v.title) &&
+    artworkCopy(v.description) &&
+    artworkCopy(v.technique)
   );
 }
 export function parseWorks(data: unknown): Work[] {
@@ -69,15 +77,21 @@ export function catalog() {
     }),
   ]);
 }
-export function picture(work: Work, title: string) {
+export function picture(
+  work: Work,
+  title: string,
+  ready?: (element: HTMLElement) => void,
+) {
   const image = new Image();
   image.alt = title;
+  if (ready) image.onload = () => ready(image);
   image.onerror = () => {
     console.warn("Missing image", work.image);
     const fallback = document.createElement("span");
     fallback.className = "missing";
     fallback.textContent = title;
     image.replaceWith(fallback);
+    ready?.(fallback);
   };
   image.src = "./content/images/" + encodeURIComponent(work.image);
   return image;

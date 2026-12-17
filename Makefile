@@ -8,7 +8,7 @@ feature-check:
 
 setup:
 	npm ci
-	npx playwright install chromium --only-shell
+	npx playwright install chromium firefox webkit --only-shell
 
 check: template-check format-check lint test
 	npm run build

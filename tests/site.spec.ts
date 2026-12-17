@@ -57,14 +57,20 @@ test("A3 new work after reload, missing image and corrupt files", async ({
   await expect(page.locator("h1")).toBeVisible();
   await expect.poll(() => warnings.length).toBeGreaterThanOrEqual(4);
 });
-test("A5 A6 keyboard and animated dialog", async ({ page }) => {
+test("A5 A6 keyboard and animated dialog", async ({ page, isMobile }) => {
   await page.goto("/");
   const work = page.locator(".work").first();
   await work.focus();
   await page.keyboard.press("Enter");
   const dialog = page.locator("dialog");
   await expect(dialog).toContainText(works[0].description.en);
-  await expect(dialog.locator("img")).toHaveAttribute("style", /transform/);
+  if (isMobile)
+    await expect(dialog.locator("img")).not.toHaveAttribute(
+      "style",
+      /transform/,
+    );
+  else
+    await expect(dialog.locator("img")).toHaveAttribute("style", /transform/);
   await page.keyboard.press("ArrowRight");
   await expect(dialog).toContainText(works[1].title.en);
   await page.keyboard.press("ArrowLeft");
@@ -77,7 +83,14 @@ test("A5 A6 keyboard and animated dialog", async ({ page }) => {
   await page.mouse.click(4, 4);
   await expect(dialog).toBeHidden();
 });
-test("A6 pointer and scroll", async ({ page }) => {
+test("A6 pointer and scroll", async ({ page, isMobile }) => {
+  if (isMobile) {
+    await page.goto("/");
+    await page.locator(".work").first().tap();
+    await expect(page.locator("dialog")).toBeVisible();
+    await expect(page.locator("#glow")).toBeHidden();
+    return;
+  }
   await page.setViewportSize({ width: 1080, height: 500 });
   await page.goto("/");
   await page
@@ -134,3 +147,109 @@ test("A8 body text contrast on artist, contact and dialog", async ({
     ).toEqual([]);
   }
 });
+
+test("B1 German-only work in both locales, invalid field skipped", async ({
+  page,
+}) => {
+  const work = {
+    ...works[0],
+    title: { de: "Himmel" },
+    technique: { de: "Öl" },
+    description: { de: "Wolken" },
+  };
+  const warning = page.waitForEvent(
+    "console",
+    (m) =>
+      m.type() === "warning" && m.text().includes("Skipping invalid artwork"),
+  );
+  await page.route("**/artworks.json", (r) =>
+    r.fulfill({ json: [work, { ...work, title: { de: " ", en: "" } }] }),
+  );
+  await page.goto("/");
+  await warning;
+  for (const lang of ["EN", "DE"]) {
+    await page.getByText(lang, { exact: true }).click();
+    await expect(page.locator(".work")).toHaveCount(1);
+    await page.getByRole("button", { name: "Himmel" }).click();
+    await expect(page.locator(".meta")).toContainText("Öl");
+    await expect(page.locator(".description")).toHaveText("Wolken");
+    await page.locator(".close").click();
+  }
+});
+for (const [name, body, status] of [
+  ["invalid JSON", "{", 200],
+  ["non-array", "{}", 200],
+  ["missing", "[]", 404],
+] as const) {
+  test("B2 empty gallery for " + name, async ({ page }) => {
+    const warning = page.waitForEvent(
+      "console",
+      (m) => m.type() === "warning" && m.text().includes("artworks"),
+    );
+    await page.route("**/artworks.json", (r) => r.fulfill({ status, body }));
+    await page.goto("/");
+    await warning;
+    await expect(page.locator(".grid")).toBeEmpty();
+    await expect(page.locator("main")).toHaveText(/Selected\s*Works$/);
+    await expect(page.getByRole("alert")).toHaveCount(0);
+  });
+}
+for (const missing of [false, true]) {
+  test(
+    "B3 wait for delayed large image, missing=" + missing,
+    async ({ page, isMobile }) => {
+      test.skip(isMobile, "Flip requires hover");
+      let release!: () => void;
+      const gate = new Promise<void>((resolve) => {
+        release = resolve;
+      });
+      let first = true;
+      await page.route("**/images/" + works[0].image, async (route) => {
+        // A failed thumbnail prevents reuse of an already decoded image.
+        if (first) {
+          first = false;
+          return route.fulfill({ status: 404 });
+        }
+        await gate;
+        if (missing) return route.fulfill({ status: 404 });
+        await route.continue();
+      });
+      await page.goto("/");
+      await page.locator(".work .missing").first().click();
+      const image = page.locator(".large img");
+      await expect(image).toBeAttached();
+      expect(await image.evaluate((el) => getComputedStyle(el).transform)).toBe(
+        "none",
+      );
+      release();
+      const target = page.locator(missing ? ".large .missing" : ".large img");
+      await expect(target).toHaveAttribute("style", /transform/);
+      await expect
+        .poll(() =>
+          target.evaluate((el) => {
+            const box = el.getBoundingClientRect();
+            const parent = el.parentElement!.getBoundingClientRect();
+            return Math.max(
+              Math.abs(box.x - parent.x),
+              Math.abs(box.y - parent.y),
+              Math.abs(box.width - el.clientWidth),
+              Math.abs(box.height - el.clientHeight),
+            );
+          }),
+        )
+        .toBeLessThan(1);
+      await expect(target).toHaveCSS(
+        "transform",
+        /^(none|matrix\(1, 0, 0, 1, 0, 0\))$/,
+      );
+      const final = await target.boundingBox();
+      await target.evaluate(
+        () =>
+          new Promise<void>((resolve) =>
+            requestAnimationFrame(() => requestAnimationFrame(() => resolve())),
+          ),
+      );
+      expect(await target.boundingBox()).toEqual(final);
+    },
+  );
+}

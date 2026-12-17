@@ -1,7 +1,7 @@
-export type Copy = { en: string; de?: string };
+export type Copy = { en?: string; de?: string };
 export type Lang = "en" | "de";
 export function translate(value: Copy, lang: Lang) {
-  return value[lang]?.trim() || value.en;
+  return value[lang]?.trim() || value.en?.trim() || value.de?.trim() || "";
 }
 export function language(locale: string): Lang {
   return locale.split("-")[0].toLowerCase() === "de" ? "de" : "en";
