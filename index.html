@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Mira Voss</title>
+  </head>
+  <body>
+    <header>
+      <a href="#gallery" class="brand"
+        ><svg aria-hidden="true" viewBox="0 0 48 48">
+          <defs>
+            <path id="ray" d="M24 1v15 M24 32v15 M1 24h15 M32 24h15" />
+          </defs>
+          <g stroke="currentColor">
+            <use href="#ray" />
+            <use href="#ray" transform="rotate(15 24 24)" />
+            <use href="#ray" transform="rotate(30 24 24)" />
+            <use href="#ray" transform="rotate(45 24 24)" />
+            <use href="#ray" transform="rotate(60 24 24)" />
+            <use href="#ray" transform="rotate(75 24 24)" />
+          </g></svg
+        >Mira Voss</a
+      >
+      <nav>
+        <a href="#gallery"></a><a href="#artist"></a><a href="#contact"></a>
+      </nav>
+      <div class="languages">
+        <button lang="en">EN</button> / <button lang="de">DE</button>
+      </div>
+    </header>
+    <main></main>
+    <div id="glow"></div>
+    <dialog aria-labelledby="title">
+      <section>
+        <button class="close" autofocus>×</button>
+        <div class="large"></div>
+        <div class="details">
+          <h2 id="title"></h2>
+          <p class="meta"></p>
+          <p class="description"></p>
+          <button class="prev">←</button><button class="next">→</button>
+        </div>
+      </section>
+    </dialog>
+    <script type="module" src="./src/main.ts"></script>
+  </body>
+</html>

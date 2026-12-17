@@ -1,0 +1,74 @@
+[
+  {
+    "id": "painting-1",
+    "image": "1.webp",
+    "title": { "en": "The Last Light", "de": "Das letzte Licht" },
+    "description": {
+      "en": "A low sun catches the folds of a mountain range.",
+      "de": "Eine tiefe Sonne streift die Falten des Gebirges."
+    },
+    "year": 2026,
+    "size": "90 × 100 cm",
+    "technique": { "en": "Oil on canvas", "de": "Öl auf Leinwand" }
+  },
+  {
+    "id": "painting-2",
+    "image": "2.webp",
+    "title": { "en": "Tidal Memory", "de": "Gezeiten" },
+    "description": {
+      "en": "Bands of deep blue dissolve into a pale horizon.",
+      "de": "Tiefblaue Bänder lösen sich am hellen Horizont auf."
+    },
+    "year": 2026,
+    "size": "72 × 80 cm",
+    "technique": { "en": "Oil on canvas", "de": "Öl auf Leinwand" }
+  },
+  {
+    "id": "painting-3",
+    "image": "3.webp",
+    "title": { "en": "Ember Valley", "de": "Gluttal" },
+    "description": {
+      "en": "A ribbon of water cuts through the copper hills.",
+      "de": "Ein Wasserband durchzieht kupferne Hügel."
+    },
+    "year": 2025,
+    "size": "90 × 100 cm",
+    "technique": { "en": "Oil on canvas", "de": "Öl auf Leinwand" }
+  },
+  {
+    "id": "painting-4",
+    "image": "4.webp",
+    "title": { "en": "Quiet Hours", "de": "Stille Stunden" },
+    "description": {
+      "en": "Violet shadows gather in the foothills.",
+      "de": "Violette Schatten sammeln sich im Vorgebirge."
+    },
+    "year": 2025,
+    "size": "72 × 80 cm",
+    "technique": { "en": "Oil on canvas", "de": "Öl auf Leinwand" }
+  },
+  {
+    "id": "painting-5",
+    "image": "5.webp",
+    "title": { "en": "Salt Air", "de": "Salzluft" },
+    "description": {
+      "en": "Light breaks across the surface of the bay.",
+      "de": "Licht bricht sich auf der Oberfläche der Bucht."
+    },
+    "year": 2024,
+    "size": "90 × 100 cm",
+    "technique": { "en": "Oil on canvas", "de": "Öl auf Leinwand" }
+  },
+  {
+    "id": "painting-6",
+    "image": "6.webp",
+    "title": { "en": "Northbound", "de": "Nordwärts" },
+    "description": {
+      "en": "Pine green slopes frame the northern sky.",
+      "de": "Tannengrüne Hänge rahmen den Nordhimmel ein."
+    },
+    "year": 2024,
+    "size": "72 × 80 cm",
+    "technique": { "en": "Oil on canvas", "de": "Öl auf Leinwand" }
+  }
+]
