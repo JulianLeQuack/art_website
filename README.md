@@ -1,6 +1,19 @@
 # Mira Voss portfolio
 
-A bilingual painter portfolio with fictional sample content. Use Node.js 22.13+ (22 LTS) or Node.js 24, Python 3 and Make. Run `make setup`, then `npm run dev`. Run `make check` for template checks, formatting, lint, types, unit tests, Playwright (Chromium, Firefox, WebKit and Pixel 7) and the production build. Serve `dist/` over HTTP.
+A bilingual painter portfolio with fictional sample content. For development outside Docker, use Node.js 22.13+ (22 LTS) or Node.js 24, Python 3 and Make. Run `make setup`, then `npm run dev`. Run `make check` for template checks, formatting, lint, types, unit tests, Playwright (Chromium, Firefox, WebKit and Pixel 7) and the production build. Serve `dist/` over HTTP.
+
+## Run locally with Docker
+
+With Docker Desktop or Docker Engine and the Compose plugin, run
+`docker compose up --build` from the repository root. Open
+[http://localhost:8080](http://localhost:8080). No local Node.js installation is needed.
+Use `docker compose ps` to check health and `docker compose down` to stop.
+For another port, run `PORT=3000 docker compose up` and open http://localhost:3000.
+
+To add an artwork, copy its image into `public/content/images/`, add an entry
+to `public/content/artworks.json` as shown below, then reload the browser.
+The container reads this folder through a read-only mount. Edit files on the host.
+If the folder is missing, the gallery starts empty.
 
 ## How to add an artwork
 
