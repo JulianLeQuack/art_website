@@ -62,7 +62,7 @@ jobs:
           persist-credentials: false
       - name: Full scan
         if: github.event_name != 'pull_request'
-        uses: google/osv-scanner-action/osv-scanner-action@c5996e0193a3df57d695c1b8a1dec2a4c62e8730 # v2.3.3
+        uses: google/osv-scanner-action/osv-scanner-action@32d3cd482bdadfb38b186c0ad1b031902d55d932 # v2.7.1
         with:
           scan-args: |-
             -r
@@ -73,7 +73,7 @@ jobs:
       # Findings exit nonzero. The reporter evaluates both reports below.
       - name: Scan base
         if: github.event_name == 'pull_request'
-        uses: google/osv-scanner-action/osv-scanner-action@c5996e0193a3df57d695c1b8a1dec2a4c62e8730 # v2.3.3
+        uses: google/osv-scanner-action/osv-scanner-action@32d3cd482bdadfb38b186c0ad1b031902d55d932 # v2.7.1
         continue-on-error: true
         with:
           scan-args: |-
@@ -89,7 +89,7 @@ jobs:
           git checkout --detach "$GITHUB_SHA"
       - name: Scan proposed changes
         if: github.event_name == 'pull_request'
-        uses: google/osv-scanner-action/osv-scanner-action@c5996e0193a3df57d695c1b8a1dec2a4c62e8730 # v2.3.3
+        uses: google/osv-scanner-action/osv-scanner-action@32d3cd482bdadfb38b186c0ad1b031902d55d932 # v2.7.1
         continue-on-error: true
         with:
           scan-args: |-
@@ -104,7 +104,7 @@ jobs:
           mv "$RUNNER_TEMP/old-results.json" .
       - name: Fail on new vulnerabilities
         if: github.event_name == 'pull_request'
-        uses: google/osv-scanner-action/osv-reporter-action@c5996e0193a3df57d695c1b8a1dec2a4c62e8730 # v2.3.3
+        uses: google/osv-scanner-action/osv-reporter-action@32d3cd482bdadfb38b186c0ad1b031902d55d932 # v2.7.1
         with:
           scan-args: |-
             --output=results.sarif
