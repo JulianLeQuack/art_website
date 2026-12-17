@@ -13,11 +13,21 @@ export function open(
 ) {
   const labels = ui[lang];
   const large = dialog.querySelector(".large")!;
+  function animate(image: HTMLElement) {
+    if (!dialog.open || large.firstElementChild !== image) return;
+    if (matchMedia(effects).matches) {
+      const state = Flip.getState(image);
+      Flip.fit(image, thumb, { scale: true });
+      Flip.to(state, { duration: 0.55, ease: "power3.out", scale: true });
+    } else gsap.from(large, { opacity: 0, duration: 0.15 });
+  }
   function show(offset: number) {
     index = (index + offset + works.length) % works.length;
     const work = works[index];
     const title = translate(work.title, lang);
-    large.replaceChildren(picture(work, title));
+    large.replaceChildren(
+      picture(work, title, offset === 0 ? animate : undefined),
+    );
     dialog.querySelector("h2")!.textContent = title;
     dialog.querySelector(".meta")!.textContent = [
       work.year,
@@ -44,10 +54,4 @@ export function open(
   };
   show(0);
   dialog.showModal();
-  const image = large.firstElementChild!;
-  if (matchMedia(effects).matches) {
-    const state = Flip.getState(image);
-    Flip.fit(image, thumb, { scale: true });
-    Flip.to(state, { duration: 0.55, ease: "power3.out", scale: true });
-  } else gsap.from(large, { opacity: 0, duration: 0.15 });
 }
