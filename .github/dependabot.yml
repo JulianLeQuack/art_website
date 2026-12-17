@@ -16,3 +16,11 @@ updates:
     groups:
       routine:
         update-types: [minor, patch]
+  - package-ecosystem: docker
+    directory: "/"
+    schedule:
+      interval: monthly
+    open-pull-requests-limit: 3
+    groups:
+      routine:
+        update-types: [minor, patch]

@@ -13,10 +13,10 @@ class SecurityPolicy(unittest.TestCase):
 
     def test_updates(self):
         updates = Path(".github/dependabot.yml").read_text()
-        for ecosystem in ("npm", "github-actions"):
+        for ecosystem in ("npm", "github-actions", "docker"):
             self.assertIn(f"package-ecosystem: {ecosystem}", updates)
         for setting in ("interval: monthly", "open-pull-requests-limit:", "minor", "patch"):
-            self.assertEqual(updates.count(setting), 2)
+            self.assertEqual(updates.count(setting), 3)
 
     def test_action_pins(self):
         for path in Path(".github/workflows").glob("*.y*ml"):

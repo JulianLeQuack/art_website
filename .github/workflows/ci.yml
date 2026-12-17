@@ -26,6 +26,16 @@ jobs:
       - run: npx playwright install-deps chromium firefox webkit
       - run: make check
 
+  docker-smoke:
+    name: Docker Compose smoke
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: bash scripts/docker-smoke.sh
+
   clear-ready:
     if: >-
       github.event.action == 'synchronize' &&
